@@ -17,7 +17,7 @@ win:
 web:
 	mkdir -p ${WEB_DIR}
 	GOOS=js GOARCH=wasm go build -o ${WEB_DIR}/primgo.wasm
-	cp $(shell go env GOROOT)/misc/wasm/wasm_exec.js ${WEB_DIR}
+	cp $(firstword $(wildcard $(addprefix $(shell go env GOROOT)/,lib/wasm/wasm_exec.js misc/wasm/wasm_exec.js))) ${WEB_DIR}
 	cp -r web/. ${WEB_DIR}
 	cp ui/assets/icon512.png ${WEB_DIR}
 
